@@ -26,7 +26,7 @@ public enum Mixins implements IMixins {
             .addClientMixins("minecraft.EntityRendererMixin")
             .setPhase(Phase.EARLY)),
     FIX_BOLT_OWNER(new MixinBuilder("Fix bolt forgetting its owner upon owner reloading (MC-59626) to allow enchantments and HEE charms to work")
-            .addCommonMixins("witchery.EntityBoltMixin")
+            .addCommonMixins("witchery.EntityBoltMixin_SaveShooter")
             .setPhase(Phase.LATE)),
     WITCHERY_OFFSET_CAPTURE(new MixinBuilder("Skips the original view shifting logic")
             .addClientMixins("witchery.PlayerRenderMixin")

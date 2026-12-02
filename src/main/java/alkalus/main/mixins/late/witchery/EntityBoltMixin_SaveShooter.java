@@ -5,6 +5,7 @@ import java.util.UUID;
 import net.minecraft.entity.Entity;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
+import net.minecraftforge.common.util.Constants;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -21,10 +22,10 @@ import com.emoniph.witchery.entity.EntityWitchHunter;
  * reloaded
  */
 @Mixin(EntityBolt.class)
-public abstract class EntityBoltMixin extends Entity {
+public abstract class EntityBoltMixin_SaveShooter extends Entity {
 
     @Shadow(remap = false)
-    private Entity shootingEntity;
+    public Entity shootingEntity;
 
     @Unique
     private UUID witcheryExtras$cachedOwnerUUID;
@@ -40,7 +41,8 @@ public abstract class EntityBoltMixin extends Entity {
 
     @Inject(method = "readEntityFromNBT", at = @At("TAIL"))
     private void readOwnerFromNBT(NBTTagCompound tags, CallbackInfo ci) {
-        if (tags.hasKey("OwnerUUIDMost", 99)) {
+        if (tags.hasKey("OwnerUUIDMost", Constants.NBT.TAG_LONG)
+                && tags.hasKey("OwnerUUIDLeast", Constants.NBT.TAG_LONG)) {
             witcheryExtras$cachedOwnerUUID = new UUID(tags.getLong("OwnerUUIDMost"), tags.getLong("OwnerUUIDLeast"));
         }
     }
@@ -72,7 +74,7 @@ public abstract class EntityBoltMixin extends Entity {
         }
     }
 
-    private EntityBoltMixin(World worldIn) {
+    private EntityBoltMixin_SaveShooter(World worldIn) {
         super(worldIn);
     }
 }

@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.emoniph.witchery.blocks.BlockWitchesOven.TileEntityWitchesOven;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 
 import alkalus.main.core.crafting.OvenRecipes;
 import alkalus.main.core.util.Utils;
@@ -30,6 +31,23 @@ public abstract class TileEntityWitchesOvenMixin extends TileEntity implements I
 
     @Shadow(remap = false)
     protected abstract void generateByProduct(ItemStack itemstack);
+
+    @ModifyExpressionValue(
+            method = "generateByProduct",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/item/ItemStack;getItemDamage()I",
+                    ordinal = 1,
+                    remap = true),
+            remap = false)
+    private int witcheryextras$mapSaplingByProduct(int metadata) {
+        // The vanilla sapling switch uses spruce's fume for acacia and birch's for dark oak.
+        return switch (metadata) {
+            case 4 -> 1;
+            case 5 -> 2;
+            default -> metadata;
+        };
+    }
 
     @Inject(
             method = "updateEntity",

@@ -11,13 +11,11 @@ import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 public class GenericEventsMixin {
 
     // Linked to ServerTickEventsMixin.scheduleSyncAndRestorePlayerInventoryFrom
-    @WrapWithCondition(
+    @WrapOperation(
             method = "onPlayerCloneEvent",
             at = @At(
                     value = "INVOKE",
                     target = "Lcom/emoniph/witchery/common/ExtendedPlayer;restorePlayerInventoryFrom(Lcom/emoniph/witchery/common/ExtendedPlayer;)V"))
-    private boolean GenericEventsMixin$suppressRestorePlayerInventoryFrom(ExtendedPlayer instance,
-            ExtendedPlayer original) {
-        return false;
-    }
+    private void GenericEventsMixin$suppressRestorePlayerInventoryFrom(ExtendedPlayer instance, ExtendedPlayer original,
+            Operation<Void> suppress) {}
 }

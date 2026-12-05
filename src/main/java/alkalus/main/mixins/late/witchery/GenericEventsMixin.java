@@ -5,7 +5,8 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import com.emoniph.witchery.common.ExtendedPlayer;
 import com.emoniph.witchery.common.GenericEvents;
-import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 
 @Mixin(value = GenericEvents.class, remap = false)
 public class GenericEventsMixin {

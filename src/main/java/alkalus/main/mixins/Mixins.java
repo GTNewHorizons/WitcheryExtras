@@ -67,6 +67,9 @@ public enum Mixins implements IMixins {
             .addCommonMixins("witchery.ExtendedPlayerMixin")
             .setPhase(Phase.LATE)
             ),
+    WITCHERY_CHECK_MARKUP_BOOK_SYNC(new MixinBuilder("Validate markup book sync")
+            .addCommonMixins("witchery.PacketSyncMarkupBookMixin")
+            .setPhase(Phase.LATE)),
         ;
     // spotless:on
 

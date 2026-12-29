@@ -43,7 +43,8 @@ public enum Mixins implements IMixins {
                     "witchery.BlockAltarMixin",
                     "witchery.ItemLeonardsUrnMixin",
                     "witchery.GenericEventsMixin",
-                    "witchery.ServerTickEventsMixin")
+                    "witchery.ServerTickEventsMixin",
+                    "witchery.TileEntityKettleMixin")
             .addClientMixins("witchery.ItemBrewMixin")
             .setPhase(Phase.LATE)),
     WITCHERY_NEI_CONFIG(new MixinBuilder()
